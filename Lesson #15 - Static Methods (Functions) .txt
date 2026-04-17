@@ -1,0 +1,33 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsA
+{
+
+public:
+	static int Function()  ///we can call static method without object
+	{
+		return 10;
+	}
+	int Function2()
+	{
+		return 20;
+	}
+	
+};
+
+int main() {
+	clsA A1, A2, A3;
+
+	cout << clsA::Function() << endl; /////like this :)
+
+	cout<< A1.Function2() << endl;
+	system("pause>0");          
+	return 0;
+}
+
+

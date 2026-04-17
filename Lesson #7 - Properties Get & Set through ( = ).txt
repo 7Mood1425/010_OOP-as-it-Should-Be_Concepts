@@ -1,0 +1,75 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+private:
+	short _ID = 10;
+	string _FirstName;
+	string _LastName;
+
+public:
+	//Property Set, This is Read Only Property Noone can Edit TheNumber
+	int ID()
+	{
+		return _ID;
+	}
+
+
+	//Property Set
+	void SetFirstName(string FirstName)
+	{
+		_FirstName = FirstName;
+	}
+	 
+	//Property Get
+	string GetFirstName()
+	{
+		return _FirstName;
+	}
+
+	__declspec(property(get = GetFirstName, put = SetFirstName))string FirstName;
+
+
+	//Property Set
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+
+	//Property Get
+	string GetLastName()
+	{
+		return _LastName;
+	}
+
+
+	__declspec(property(get = GetLastName, put = SetLastName))string LastName;
+	
+	string FullName()
+	{
+		return _FirstName + " " + _LastName;
+	}
+
+
+};
+
+
+int main() {
+
+	clsPerson Person1;
+
+	Person1.FirstName = "Ahmed";
+	Person1.LastName= "Ali";
+
+	cout << Person1.FirstName << endl;
+	cout << Person1.LastName<< endl;
+	cout << Person1.FullName() << endl;
+	return 0;
+}
+
+

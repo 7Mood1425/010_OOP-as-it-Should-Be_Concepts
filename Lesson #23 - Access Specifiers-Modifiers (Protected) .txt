@@ -1,0 +1,48 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsA
+{
+private:
+	void _Fun1()
+	{
+		cout << "Function 1";
+	}
+
+protected:
+	int Var2;
+	void _Fun2()
+	{
+		cout << "Function 2";
+	}
+
+public:
+	int Var3;
+	void Fun3()
+	{
+		cout << "Function 3";
+	}
+};
+
+class clsB:public clsA
+{
+public:
+	void Fun1()
+	{
+		clsA::_Fun2();
+	}
+};
+
+int main() {
+ 
+	clsB B;
+	B.Fun1();
+
+	system("pause>0");
+	return 0;
+}
+

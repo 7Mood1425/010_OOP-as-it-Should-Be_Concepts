@@ -1,0 +1,41 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{                       
+
+	int x; ///this is Privte ;
+
+
+public: ///if We Didnot Wrote Public the Objectes Will Be Privte;
+	string FirstName;
+	string LastName;
+
+	string FullName()
+	{
+		return FirstName + " " + LastName;
+	}
+};
+
+
+int main() {         
+
+	clsPerson Person1, Person2;
+
+	Person1.FirstName = "Ahmed";
+	Person1.LastName = "Saeed";
+	Person2.FirstName = "Saeed";
+	Person2.LastName = "Ahmed";
+
+	cout<<"Person 1 "<<Person1.FullName()<<endl;
+	cout<<"Person 2 "<<Person2.FullName()<<endl;
+	
+
+	return 0;
+}
+      
+

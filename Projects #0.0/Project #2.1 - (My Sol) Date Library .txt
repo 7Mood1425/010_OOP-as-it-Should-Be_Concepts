@@ -1,0 +1,565 @@
+#pragma once
+#pragma warning(disable:4996)
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+
+using namespace std;
+class clsDate
+{
+private:
+	struct sDate {
+		int _Year;
+		int _Month;
+		int _Day;
+	};
+
+public:
+
+	sDate Date;
+
+	clsDate()
+	{
+		time_t t = time(0);
+		tm* now = localtime(&t);
+
+		Date._Year = now->tm_year + 1900;
+		Date._Month = now->tm_mon + 1;
+		Date._Day = now->tm_mday;
+
+	}
+
+	clsDate(string StringDate)
+	{
+		StringToDate(StringDate);
+	}
+
+	clsDate(short Day, short Month, short Year)
+	{
+		Date._Day = Day;
+		Date._Month = Month;
+		Date._Year = Year;
+	}
+
+	clsDate(short Days, short Year)
+	{
+		Date._Day = Days;
+		Date._Year = Year;
+		DateAddDays(Days, Year);
+
+	}
+
+	void SetYear(short Year)
+	{
+		Date._Year = Year;
+	}
+	short Year()
+	{
+		return Date._Year;
+	}
+
+	void SetMonth(short Month)
+	{
+		Date._Month = Month;
+	}
+	short Month()
+	{
+		return Date._Month;
+	}
+
+	void SetDay(short Day)
+	{
+		Date._Day = Day;
+	}
+	short Day()
+	{
+		return Date._Day;
+	}
+
+	__declspec(property(get = Year, put = SetYear))short PYear;
+	__declspec(property(get = Month, put = SetMonth))short PMonth;
+	__declspec(property(get = Day, put = SetDay))short PDay;
+
+
+	void Print()
+	{
+		cout << Date._Day << "/" << Date._Month << "/" << Date._Year << endl;
+	}
+
+	static vector<string> SpiltString(string Str, string Delim) {
+
+		vector<string>vString;
+
+		short Pos;
+		string sWord;
+
+		while ((Pos = Str.find(Delim)) != string::npos)
+		{
+			sWord = Str.substr(0, Pos);
+			if (sWord != "")
+			{
+				vString.push_back(sWord);
+			}
+			Str.erase(0, Pos + Delim.length());
+		}
+		if (Str != "")
+		{
+			vString.push_back(Str);
+		}
+		return vString;
+
+	}
+
+	 void StringToDate(string DateString) {
+		vector<string>vDate;
+		vDate = SpiltString(DateString, "/");
+		Date._Day = stoi(vDate[0]);
+		Date._Month = stoi(vDate[1]);
+		Date._Year = stoi(vDate[2]);
+	}
+
+	static bool IsLeapYear(int Year)
+	{
+		return(Year % 400 == 0) || (Year % 4 == 0 && Year % 100 != 0);
+	}
+
+	bool IsLeapYear()
+	{
+		return IsLeapYear(Date._Year);
+	}
+
+	static short NumberOfDaysInAMonth(int Year, int Month) {
+
+		if (Month < 1 || Month>12)
+		{
+			return 0;
+		}
+		short arrNumberOfDays[12] = { 31,28,31,30,31,30,31,31,30,31,30,31 };
+		return (Month == 2) ? (IsLeapYear(Year) ? 29 : 28) : arrNumberOfDays[Month - 1];
+	}
+
+	short NumberOfDaysInAMonth()
+	{
+		return NumberOfDaysInAMonth(Date._Year, Date._Month);
+	}
+
+	static short NumberOfDaysFromBeginningOfTheYear(short Year, short Month, short Day) {
+
+		short TotalDays = 0;
+		for (int i = 1; i <= Month - 1; i++) {
+			TotalDays += NumberOfDaysInAMonth(Year, i);
+		}
+		TotalDays += Day;
+		return TotalDays;
+
+	}
+
+	short NumberOfDaysFromBeginningOfTheYear()
+	{
+		return NumberOfDaysFromBeginningOfTheYear(Date._Year, Date._Month, Date._Day);
+	}
+
+	 sDate DateAddDays(short Days, short Year) {
+
+		short MonthDays = 0;
+		short RemainingDays = Days + NumberOfDaysFromBeginningOfTheYear(Date._Year, Date._Month, Date._Day);
+
+		Date._Month = 1;
+
+		while (true)
+		{
+			MonthDays = NumberOfDaysInAMonth(Date._Year, Date._Month);
+
+			if (RemainingDays > MonthDays)
+			{
+				RemainingDays -= MonthDays;
+				Date._Month++;
+				if (Date._Month > 12)
+				{
+					Date._Month = 1;
+					Date._Year++;
+				}
+			}
+			else
+			{
+				Date._Day = RemainingDays;
+				break;
+			}
+		}
+		return Date;
+	}
+
+	 sDate DateAddDays()
+	 {
+	 	return DateAddDays(Date._Day, Date._Year);
+     }
+
+	static bool IsDate1BeforeDate2(sDate Date1, sDate Date2)
+	{
+		return (Date1._Year < Date2._Year) ? true : ((Date1._Year == Date2._Year) ? (Date1._Month < Date2._Month ? true : (Date1._Month == Date2._Month ? Date1._Day < Date2._Day : false)) : false);
+	}
+
+	sDate  IncreaseDateByOneDay(sDate Date) {
+		if (IsLastDayInMonth(Date))
+		{
+			if (IsLastMonthInYear(Date))
+			{
+				Date._Day = 1;
+				Date._Month = 1;
+				Date._Year++;
+			}
+			else
+			{
+				Date._Day = 1;
+				Date._Month++;
+			}
+		}
+		else
+		{
+			Date._Day++;
+		}
+		return Date;
+	}
+
+	sDate  IncreaseDateByXDays(sDate Date, short Days) {
+		for (int i = 1; i <= Days; i++)
+		{
+			Date = IncreaseDateByOneDay(Date);
+		}
+		return Date;
+	}
+
+    bool IsDate1EqualDate2(sDate Date1, sDate Date2)
+	{
+		return(Date1._Year == Date2._Year) ? ((Date1._Month == Date2._Month) ? ((Date1._Day == Date2._Day) ? true : false) : false) : false;
+	};
+
+	bool IsLastMonthInYear(sDate Date)
+	{
+		return(Date._Month == 12);
+	}
+
+	bool IsLastDayInMonth(sDate Date)
+	{
+		return(Date._Day == NumberOfDaysInAMonth(Date._Year, Date._Month));
+	}
+	sDate  IncreaseDateByOneWeek(sDate Date) {
+		for (int i = 1; i <= 7; i++)
+		{
+			Date = IncreaseDateByOneDay(Date);
+		}
+		return Date;
+	}
+
+	sDate  IncreaseDateByXWeeks(sDate Date, short Weeks) {
+		for (int i = 1; i <= Weeks; i++) {
+			Date = IncreaseDateByOneWeek(Date);
+		}
+		return Date;
+	}
+
+	sDate  IncreaseDateByOneMonth(sDate Date) {
+		if (Date._Month == 12)
+		{
+			Date._Month = 1;
+			Date._Year++;
+		}
+		else
+		{
+			Date._Month++;
+		}
+		short NumberOfDaysInCurrentMonth = NumberOfDaysInAMonth(Date._Year, Date._Month);
+		if (Date._Day > NumberOfDaysInCurrentMonth)
+		{
+			Date._Day = NumberOfDaysInCurrentMonth;
+		}
+		return Date;
+	}
+
+	sDate  IncreaseDateByXMonths(sDate Date, short Month) {
+		for (int i = 1; i <= Month; i++) {
+			Date = IncreaseDateByOneMonth(Date);
+		}
+		return Date;
+	}
+
+	sDate  IncreaseDateByOneYear(sDate Date) {
+		Date._Year++;
+		return Date;
+	}
+	sDate  IncreaseDateByXYearsFaster(sDate Date, short Years) {
+		Date._Year += Years;
+		return Date;
+	}
+
+	sDate  IncreaseDateByOneDecade(sDate Date) {
+		Date._Year += 10;
+		return Date;
+	}
+
+	sDate  IncreaseDateByXDacadesFaster(sDate Date, short Decades) {
+
+		Date._Year += Decades * 10;
+		return Date;
+	}
+	sDate  IncreaseDateByOneCentury(sDate Date) {
+		Date._Year += 100;
+		return Date;
+	}
+
+	sDate  IncreaseDateByOneMillennium(sDate Date) {
+		Date._Year += 1000;
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneDay(sDate Date) {
+
+		if (Date._Day == 1)
+		{
+			if (Date._Month == 1)
+			{
+				Date._Day = 31;
+				Date._Month = 12;
+				Date._Year--;
+			}
+			else
+			{
+				Date._Month--;
+				Date._Day = NumberOfDaysInAMonth(Date._Year, Date._Month);
+			}
+		}
+		else
+		{
+			Date._Day--;
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByXDays(sDate Date, short Days) {
+		for (int i = 1; i <= Days; i++)
+		{
+			Date = DecreaseDateByOneDay(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneWeek(sDate Date) {
+		for (int i = 1; i <= 7; i++)
+		{
+			Date = DecreaseDateByOneDay(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByXWeeks(sDate Date, short Weeks) {
+		for (int i = 1; i <= Weeks; i++) {
+			Date = DecreaseDateByOneWeek(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneMonth(sDate Date) {
+		if (Date._Month == 1)
+		{
+			Date._Month = 12;
+			Date._Year--;
+		}
+		else
+		{
+			Date._Month--;
+		}
+		short NumberOfDaysInCurrentMonth = NumberOfDaysInAMonth(Date._Year, Date._Month);
+		if (Date._Day > NumberOfDaysInCurrentMonth)
+		{
+			Date._Day = NumberOfDaysInCurrentMonth;
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByXMonths(sDate Date, short Month) {
+		for (int i = 1; i <= Month; i++) {
+			Date = DecreaseDateByOneMonth(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneYear(sDate Date) {
+		Date._Year--;
+		return Date;
+	}
+
+	sDate  DecreaseDateByXYears(sDate Date, short Years) {
+		for (int i = 1; i <= Years; i++) {
+			Date = DecreaseDateByOneYear(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByXYearsFaster(sDate Date, short Years) {
+		Date._Year -= Years;
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneDecade(sDate Date) {
+		Date._Year -= 10;
+		return Date;
+	}
+
+	sDate  DecreaseDateByXDecades(sDate Date, short Dacade) {
+		for (int i = 1; i <= Dacade * 10; i++) {
+			Date = DecreaseDateByOneYear(Date);
+		}
+		return Date;
+	}
+
+	sDate  DecreaseDateByXDacadesFaster(sDate Date, short Decades) {
+
+		Date._Year -= Decades * 10;
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneCentury(sDate Date) {
+		Date._Year -= 100;
+		return Date;
+	}
+
+	sDate  DecreaseDateByOneMillennium(sDate Date) {
+		Date._Year -= 1000;
+		return Date;
+	}
+
+	void SwapDates(sDate& Date1, sDate& Date2) {
+		sDate TempDate;
+
+		TempDate._Year = Date1._Year;
+		TempDate._Month = Date1._Month;
+		TempDate._Day = Date1._Day;
+
+		Date1._Year = Date2._Year;
+		Date1._Month = Date2._Month;
+		Date1._Day = Date2._Day;
+
+		Date2._Year = TempDate._Year;
+		Date2._Month = TempDate._Month;
+		Date2._Day = TempDate._Day;
+	}
+
+	short GetDifferenceInDays(sDate Date1, sDate Date2, bool IncludeEndDay = false) {
+		int Days = 0;
+		short SwapFlagValue = 1;
+
+		if (!IsDate1BeforeDate2(Date1, Date2))
+		{
+			SwapDates(Date1, Date2);
+			SwapFlagValue = -1;
+		}
+		while (IsDate1BeforeDate2(Date1, Date2))
+		{
+			Days++;
+			Date1 = IncreaseDateByOneDay(Date1);
+		}
+		return IncludeEndDay ? ++Days * SwapFlagValue : Days * SwapFlagValue;
+	}
+
+	short DayOfWeekOrder(short Year, short Month, short Day) {
+		int A = (14 - Month) / 12;
+		int Y = Year - A;
+		int M = Month + (12 * A) - 2;
+
+		return (Day + Y + (Y / 4) - (Y / 100) + (Y / 400) + ((31 * M) / 12)) % 7;
+	}
+
+	bool IsEndOfWeek(sDate Date)
+	{
+		return DayOfWeekOrder(Date._Year,Date._Month,Date._Day) == 6;
+	}
+
+	bool IsWeekEnd(sDate Date) {
+		short DayNumber = DayOfWeekOrder(Date._Year, Date._Month, Date._Day);
+		return (DayNumber == 5) || (DayNumber == 6);
+	}
+
+	bool IsBusinessDay(sDate Date) {
+		/*short DayNumber = DayOfWeekOrder(Date);
+		return !(DayNumber == 5) || !(DayNumber == 6);*/
+		return !IsWeekEnd(Date);
+	}
+
+	short DaysUntilTheEndOfWeek(sDate Date) {
+		return 6 - DayOfWeekOrder(Date._Year, Date._Month, Date._Day);
+
+	}
+
+	short DaysUntilTheEndOfMonth(sDate Date) {
+		sDate EndOfMonthDate;
+		EndOfMonthDate._Day = NumberOfDaysInAMonth(Date._Year, Date._Month);
+		EndOfMonthDate._Month = Date._Month;
+		EndOfMonthDate._Year = Date._Year;
+
+		return  GetDifferenceInDays(Date, EndOfMonthDate, true);
+	}
+
+	short DaysUntilTheEndOfYear(sDate Date) {
+		sDate EndOfYearDate;
+		EndOfYearDate._Day = 31;
+		EndOfYearDate._Month = 12;
+		EndOfYearDate._Year = Date._Year;
+
+		return  GetDifferenceInDays(Date, EndOfYearDate, true);
+
+	}
+
+
+};
+
+
+
+
+
+
+
+
+Main page;;;;;;
+
+
+
+
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+#include"clsDate.h"
+
+using namespace std;
+
+int main()
+
+{
+    clsDate Date1;
+    Date1.Print();
+
+    clsDate Date2("11/3/2004");
+    Date2.Print();
+    
+
+  clsDate Date3(12,12,2025);
+    Date3.Print();
+    
+    
+    clsDate Date4(25, 2022);
+    Date4.Print();
+    
+
+
+    //---------------
+    system("pause>0");
+    return 0;
+};
+
+
+
+

@@ -1,0 +1,45 @@
+#include<vector>
+#include<iostream>
+using namespace std;
+
+
+class clsA
+{
+public:
+
+	clsA(){}
+
+	clsA(int Value)
+	{
+		X = Value;
+	}
+	int X;
+	void Print()
+	{
+		cout << "The Value of X = " << X << endl;
+	}
+};
+
+
+
+int main() {
+	short NumberOfObjects = 5;
+
+	clsA* ArrA = new clsA[NumberOfObjects];
+
+	for (int i = 0; i < NumberOfObjects; i++)
+	{
+		ArrA[i] = clsA(i);
+	}
+	for (int i = 0; i < NumberOfObjects; i++)
+	{
+			ArrA[i].Print();
+	}
+
+
+
+
+
+	return 0;
+}
+

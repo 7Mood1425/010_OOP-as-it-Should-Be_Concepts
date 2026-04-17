@@ -1,0 +1,50 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+public:
+	string FullName;
+
+	//This is Instructor Will be called when object is built.
+	clsPerson()
+	{
+		FullName = "Ahmed Saeed ";
+		cout << "\nHi,im Constructor";
+	}
+	//This is Destructor Will be called when object is Destroyed.
+	~clsPerson()
+	{
+		cout << "\nHi,i'm Destructor";
+	}
+
+};
+void Fun1()
+{
+	clsPerson Person;
+
+}
+
+void Fun2()
+{
+	clsPerson* Person2 = new clsPerson;// لوهنا ما كان حطينا delete كان الكلاس حي طوول البرنامج
+	delete Person2;
+}
+
+int main() {
+
+	Fun1();
+	Fun2();
+	
+
+
+
+	system("pause>0");          
+	return 0;
+}
+
+

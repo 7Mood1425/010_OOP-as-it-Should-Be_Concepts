@@ -1,0 +1,60 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+
+public:
+
+    virtual void Print()
+	{
+		cout << "Hi, I'm a person\n";
+	}
+};
+
+class clsEmployee:public clsPerson
+{
+
+public:
+
+	void Print()
+	{
+		cout << "Hi, I'm an Employee\n";
+	}
+
+};
+
+class clsStudent:public clsPerson
+{
+
+public:
+
+	void Print()
+	{
+		cout << "Hi, I'm a Student\n";
+	}
+
+};
+
+int main() {
+ 
+	clsEmployee Employee;
+	clsStudent Student;
+	
+	/*Employee.Print();
+	Student.Print();*/   //this is overriding
+
+	clsPerson* Person1 = &Employee;
+	clsPerson* Person2 = &Student;
+
+	Person1->Print();   //if we use pointer we should add virtual to base Function to show the correct answer
+	Person2->Print();
+
+	system("pause>0");
+	return 0;
+}
+

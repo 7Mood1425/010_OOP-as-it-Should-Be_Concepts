@@ -1,0 +1,62 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+
+public:
+
+    virtual void Print()
+	{
+		cout << "Hi, I'm a person\n";
+	}
+};
+
+class clsEmployee:public clsPerson
+{
+
+public:
+
+	void Print()
+	{
+		cout << "Hi, I'm an Employee\n";
+	}
+
+};
+
+class clsStudent:public clsPerson
+{
+
+public:
+
+	void Print()
+	{
+		cout << "Hi, I'm a Student\n";
+	}
+
+};
+
+int main() {
+ 
+	clsEmployee Employee;
+	clsStudent Student;
+	//Early-Static Binding
+	Employee.Print();
+	Student.Print();   
+
+
+	clsPerson * Person1 = &Employee;
+	clsPerson * Person2 = &Student;
+
+	//Late-Dynamic Binding
+	Person1->Print();   
+	Person2->Print();
+
+	system("pause>0");
+	return 0;
+}
+

@@ -1,0 +1,24 @@
+Project Name==>P1
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+
+using namespace std;
+#include "clsPerson.h";
+#include "clsEmployee.h";
+
+    
+int main() {
+                                                                            
+	clsEmployee Employee1(10, "ALi", "Rawaz", "ALI.com", "0338673", "ASR", "Programming", 2500);
+	Employee1.Print();
+
+
+
+	system("pause>0");
+	return 0;
+}
+

@@ -1,0 +1,39 @@
+v#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+public:
+	string FullName = "Ahmed Saeed Ulislalm";
+};
+class clsEmployee:public clsPerson
+{
+public:
+	string Title = "ASR";
+};
+
+int main() {
+ 
+	clsEmployee Employee;
+	cout << Employee.FullName << endl;
+
+	//Up Casting                   ////لان الكبير موجود في الصغير  Employee==الكبير  Person==الصغير    True Way
+	clsPerson* Person = &Employee;
+	cout << Person->FullName << endl;
+	
+	clsPerson Person2;
+	cout << Person2.FullName << endl;
+
+	///Down Casting 
+	//clsEmployee* Employee2 = &Person2;    ////لان الكبير مو موجود في الصغير   Employee==الكبير  Person==الصغير      False Way
+
+	
+
+	system("pause>0");
+	return 0;
+}
+

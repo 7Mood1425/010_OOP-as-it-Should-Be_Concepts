@@ -1,0 +1,71 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+
+
+
+
+//Abstract Class /InterFace /Contract.
+class clsMobile
+{
+	virtual void Dail(string PhoneNumber) = 0;
+	virtual void SendSMS(string PhoneNumber,string Text) = 0;
+	virtual void TakePicture() = 0;
+};
+
+class clsiPhone :public clsMobile
+{
+
+public:
+
+	 void Dail(string PhoneNumber)
+	 {
+
+	 };
+	 void SendSMS(string PhoneNumber, string Text)
+	 {
+
+	 };
+	 void TakePicture()
+	 {
+
+	 };
+};
+
+class clsSamsungA50 :public clsMobile
+{
+
+public:
+
+	void Dail(string PhoneNumber)
+	{
+
+	};
+	void SendSMS(string PhoneNumber, string Text)
+	{
+
+	};
+	void TakePicture()
+	{
+
+	};
+
+};
+
+
+int main() {
+ 
+	clsSamsungA50 A150;
+	clsiPhone iPhone;
+
+	
+
+
+	system("pause>0");
+	return 0;
+}
+

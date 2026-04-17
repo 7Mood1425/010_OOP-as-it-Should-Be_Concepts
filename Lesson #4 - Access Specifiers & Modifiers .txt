@@ -1,0 +1,57 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{                       
+
+private:   ///only Accessable inside the class
+	int Vari = 20;
+	int Fun() 
+	{
+		return 40;
+	}
+
+protected:     ///only Accessable inside the class and all classes inhirets this calss
+	int Vari2 = 10;
+	int Fun2()
+	{
+		return 10;
+	}
+
+public: 
+
+	string FirstName;
+	string LastName;
+
+	string FullName()
+	{
+		return FirstName + " " + LastName;
+	}
+
+	float Fun3()
+	{
+		return Fun() * Vari * Vari2;
+	}
+
+};    
+
+
+int main() {         
+
+	clsPerson Person1;
+
+	Person1.FirstName = "Ahmed";
+	Person1.LastName = "Saeed";
+	
+	
+	cout<<"Person 1 : "<<Person1.FullName()<<endl;
+	cout << Person1.Fun3();
+
+	return 0;
+}
+      
+

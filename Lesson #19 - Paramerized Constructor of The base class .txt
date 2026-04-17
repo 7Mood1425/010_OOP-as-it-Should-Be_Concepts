@@ -1,0 +1,169 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsPerson
+{
+
+	int _ID;
+	string _FirstName;
+	string _LastName;
+	string _Email;
+	string _Phone;
+
+public:
+
+	clsPerson(int ID, string FirstName, string LastName, string Email, string Phone)
+	{
+
+		_ID = ID;
+		_FirstName = FirstName;
+		_LastName = LastName;
+		_Email = Email;
+		_Phone = Phone;
+	}
+
+	//Read Only Property
+	int ID()
+	{
+		return _ID;
+	}
+
+	void SetFirstName(string FirstName)
+	{
+		_FirstName = FirstName;
+	}
+	string FirstName()
+	{
+		return _FirstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+	string LastName()
+	{
+		return _LastName;
+	}
+
+	string FullName()
+	{
+		return _FirstName + " " + _LastName;
+	}
+
+	void SetEmail(string Email)
+	{
+		_Email = Email;
+	}
+	string Email()
+	{
+		return _Email;
+	}
+
+	void SetPhone(string Phone)
+	{
+		_Phone = Phone;
+	}
+	string Phone()
+	{
+		return _Phone;
+	}
+
+	void Print() {
+		cout << "\nInfo:" << endl;
+		cout << "__________________________________" << endl;
+		cout << "ID         : " << _ID << endl;
+		cout << "FirstName  : " << _FirstName << endl;
+		cout << "LastName   : " << _LastName << endl;
+		cout << "FullName   : " << FullName() << endl;
+		cout << "Email      : " << _Email << endl;
+		cout << "Phone      : " << _Phone << endl;
+		cout << "__________________________________" << endl;
+	}
+
+
+	void SendEmail(string Subject, string Body)
+	{
+		cout << "\nThe following message sent Successfully to email: " << _Email;
+		cout << "\nSubject: " << Subject << endl;
+		cout << "Body: " << Body << endl;
+	}
+
+	void SendSMS(string Message)
+	{
+		cout << "\nThe following SMS sent Successfully to Phone: " << _Phone << endl;
+		cout << Message << endl;
+	}
+
+
+};
+
+class clsEmployee :public clsPerson      ////inhertance  الوراثة
+{
+private:
+	string _Title;
+	string _Department;
+	float _Salary;
+
+public:
+	
+	clsEmployee(int Id, string FirstName, string LastName, string Email, string Phone,string Title,string Department,float Salary) 
+		:clsPerson(Id, FirstName, LastName, Email, Phone)
+	{
+		_Title = Title;
+		_Department = Department;
+		_Salary = Salary;
+	}
+
+
+	void SetTitle(string Title)
+	{
+		_Title = Title;
+	}
+	string Title()
+
+	{
+		return _Title;
+	}
+
+	void SetDepartment(string Department)
+	{
+		_Department = Department;
+	}
+	string Department()
+
+	{
+		return _Department;
+	}
+
+	void SetSalary(float Salary)
+	{
+		_Salary = Salary;
+	}
+	float Salary()
+
+	{
+		return _Salary;
+	}
+
+
+};
+
+
+int main() {
+
+	clsEmployee Employee1(10, "ALi", "Rawaz", "ALI.com", "0338673", "ASR", "Programming", 2500);
+	Employee1.Print();
+	cout << "\n" << Employee1.Title() << endl;
+	cout << "\n" << Employee1.Department() << endl;
+	cout << "\n" << Employee1.Salary()<< endl;
+	
+
+	system("pause>0");
+	return 0;
+}
+

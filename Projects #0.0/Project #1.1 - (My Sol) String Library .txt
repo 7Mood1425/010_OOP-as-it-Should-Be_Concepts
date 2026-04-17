@@ -1,0 +1,302 @@
+#pragma once
+#include<iostream>
+#include<string>
+using namespace std;
+
+
+class clsString
+{
+private:
+	string _Value;
+	string _Delim=" ";
+
+public:
+
+	clsString()
+	{
+		_Value = "";
+	}
+	clsString(string Value)
+	{
+		_Value = Value;
+	}
+
+	void SetValue(string Value)
+	{
+		_Value = Value;
+	}
+	string GetValue()
+	{
+		return _Value;
+	}
+
+	__declspec(property(get = GetValue, put = SetValue))string Value;
+
+	//use it when you wanna use it without object
+	static int CountWords(string Str) {
+		string delim = " ";
+		short Pos;
+		string sWord;
+		short Count = 0;
+		while ((Pos = Str.find(delim)) != string::npos)
+		{
+			sWord = Str.substr(0, Pos);
+			if (sWord != "")
+			{
+				Count++;
+			}
+			Str.erase(0, Pos + delim.length());
+		}
+		if (Str != "")
+		{
+			Count++;
+		}
+		return Count;
+	}
+
+	int CountWords()
+	{
+		return CountWords(_Value);
+	}
+
+     static vector<string> SpiltString(string Str, string Delim) {
+
+		vector<string>vString;
+		string delim = " ";
+		short Pos;
+		string sWord;
+
+		while ((Pos = Str.find(delim)) != string::npos)
+		{
+			sWord = Str.substr(0, Pos);
+			if (sWord != "")
+			{
+				vString.push_back(sWord);
+			}
+			Str.erase(0, Pos + delim.length());
+		}
+		if (Str != "")
+		{
+			vString.push_back(Str);
+		}
+		return vString;
+
+	}
+
+	vector<string> SpiltString()
+	{
+		return SpiltString(_Value,_Delim);
+	}
+
+	static string LowerAllString(string Str) {
+
+		for (int i = 0; i < Str.length(); i++)
+		{
+			Str[i] = tolower(Str[i]);
+		}
+		return  Str;
+	}
+
+	string LowerAllString()
+	{
+		return LowerAllString(_Value);
+	}
+
+	static string UpperAllString(string Str) {
+
+		for (int i = 0; i < Str.length(); i++)
+		{
+			Str[i] = toupper(Str[i]);
+		}
+		return Str;
+	}
+
+	string UpperAllString()
+	{
+		return UpperAllString(_Value);
+	}
+
+	static void PrintEachWordInString(string Str) {
+		string delim = " "; //delimiter ==> فراغ 
+
+		cout << "Your string words are : \n";
+		short Pos = 0;
+		string sWord;
+		//use find()Function to get the position of the delimeters
+		while ((Pos = Str.find(delim)) != string::npos)
+		{
+			sWord = Str.substr(0, Pos);//store the word
+			if (sWord != "")
+			{
+				cout << sWord << endl;
+			}
+			Str.erase(0, Pos + delim.length()); //erase until postoin and move to next word
+		}
+		if (Str != "")
+		{
+			cout << Str << endl; //it print last word in string
+
+		}
+	}
+
+	void PrintEachWordInString()
+	{
+		PrintEachWordInString(_Value);
+	}
+
+	static string TrimLeft(string Str) {
+		for (int i = 0; i < Str.length(); i++)
+		{
+			if (Str[i] != ' ')
+			{
+				return Str.substr(i, Str.length() - i);
+			}
+		}
+		return "";
+	}
+
+	string TrimLeft()
+	{
+		return TrimLeft(_Value);
+	}
+
+	static string TrimRight(string Str) {
+		for (int i = Str.length() - 1; i >= 0; i--)
+		{
+			if (Str[i] != ' ')
+			{
+				return Str.substr(0, i + 1);
+			}
+		}
+		return "";
+	}
+
+	string TrimRight()
+	{
+		return TrimRight(_Value);
+	}
+
+	static string Trim(string Str) {
+		return TrimRight(TrimLeft(Str));
+	}
+
+	string Trim()
+	{
+		return Trim(_Value);
+	}
+
+	static string ReverseWordsInString(string Str) {
+		vector<string>vString;
+		string Str2 = "";
+
+		vString = SpiltString(Str, " ");
+		vector<string>::iterator Iter = vString.end();
+		while (Iter != vString.begin())
+		{
+			Iter--;
+			Str2 = *Iter + " ";
+		}
+		Str2 = Str2.substr(0, Str2.length() - 1);       //هنا حطينا ناقص واحد عشان نحذف اخر عنصر الي هي الفراغ
+		return Str2;
+	}
+
+	string ReverseWordsInString()
+	{
+		return ReverseWordsInString(_Value);
+	}
+
+	static string JoinString(vector<string>vString, string Delim) {
+
+		string Str = "";
+
+
+		for (string& jn : vString)
+		{
+			Str = Str + jn + Delim;
+		}
+		return Str.substr(0, Str.length() - Delim.length());
+	}
+
+string JoinString()
+{
+	vector<string>vec = { _Value,_Value };
+	
+	return JoinString(vec,_Delim);
+}
+
+
+};
+
+
+
+
+Main Page :::::
+
+
+
+
+
+
+
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+#include "clsString.h"
+
+ 
+
+int main(){
+	clsString String1;
+	clsString String2("Ahmed Saeed Ali");
+
+	String1.Value = "Saeed Ali";
+
+	cout << "String1 = " << String1.Value << endl;
+	cout << "String2 = " << String2.Value << endl;
+
+	cout << "Number Of Words in string 1: " << String1.CountWords()<<endl;  //Use this way when we have an object
+	cout << "Number Of Words in string 2: " << String2.CountWords()<<endl;
+	cout << "Number Of Words in string: " << clsString::CountWords("Mohammad Saeed")<<endl; //Use this way when we donot have an object
+
+	cout << "\nSpilt String 1: "<<endl;
+	for (string& Sp : String1.SpiltString()) 
+	{
+		cout << Sp << endl;
+	}	
+		cout << "\nSpilt String 2: "<<endl;
+	for (string& Sp : String2.SpiltString()) 
+	{
+		cout << Sp << endl;
+	}	
+	
+		cout << "\nSpilt String : "<<endl;
+	for (string& Sp : clsString::SpiltString("Ahmed Saeed", " "))
+	{
+		cout << Sp << endl;
+	}	
+
+	cout << "\nLower All String 1: " << String1.LowerAllString() << endl;
+	cout << "Lower All String 2: " << String2.LowerAllString() << endl;
+	cout << "Lower All String : " << clsString::LowerAllString("AHMED ASR") << endl;
+
+	cout << "\nUpper All String 1: " << String1.UpperAllString() << endl;
+	cout << "Upper All String 2: " << String2. UpperAllString() << endl;
+	cout << "Upper All String : " << clsString::UpperAllString("ahmed oop") << endl;
+
+	cout << "\nEach Word In String 1: "<<endl; String1.PrintEachWordInString();
+	cout << "\nEach Word In String 2: "<<endl; String2.PrintEachWordInString();
+	cout << "\nEach Word In String : "<<endl; clsString::PrintEachWordInString("Ayman Saeed");
+	
+	cout << "\nJoin String : " << String2.JoinString() << endl;
+	
+	
+	
+	
+	
+	
+	system("pause>0");
+	return 0;
+}

@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+class clsA
+{
+public:
+	int x;
+	int Y;
+	void Print()
+	{
+		cout << "The value of x=" << x << endl;
+		cout << "The value of Y=" << Y << endl;
+	}
+};
+
+
+void Fun1(clsA A1)
+{
+	A1.x = 100; 
+	A1.Y = 50;
+}
+
+
+//object sent by reference, any updated will be reflected
+// on the original object
+void Fun2(clsA& A1)
+{
+	A1.x = 200;
+	A1.Y = 50;
+}
+
+
+int main()
+{
+	clsA A1;
+	A1.x = 50;
+	A1.Y = 10;
+	cout << "\nA.x before calling function1: \n";
+	A1.Print();
+	
+
+	//Pass by value, object will not be afected.
+	Fun1(A1);
+	cout << "\nA.x after calling function1 byval: \n";
+	A1.Print();
+
+
+	//Pass by value, object will be afected.
+	Fun2(A1);
+	cout << "\nA.x after calling function2 byref: \n";
+	A1.Print();
+
+
+	system("pause>0");
+}

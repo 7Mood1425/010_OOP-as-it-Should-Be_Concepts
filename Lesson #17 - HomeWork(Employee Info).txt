@@ -1,0 +1,157 @@
+#include<iostream>
+#include<iomanip>
+#include<string>
+#include<vector>
+#include<fstream>
+using namespace std;
+
+class clsEmployee
+{
+
+	int _ID;
+	string _FirstName;
+	string _LastName;
+	string _Title;
+	string _FullName;
+	string _Email;
+	string _Phone;
+	string _Department;
+	int _Salary;
+public:
+
+	clsEmployee(int ID, string FirstName, string LastName,string Title, string FullName, string Email, string Phone,int Salary,string Department)
+	{
+	
+		_ID = ID;
+		_FirstName = FirstName;
+		_LastName = LastName;
+		_Title = Title;
+		_FullName = FullName;
+		_Email = Email;
+		_Phone = Phone;
+		_Salary = Salary;
+		_Department = Department;
+
+	}
+
+	//Read Only Property
+	int ID()
+	{
+		return _ID;
+	}
+
+	void SetFirstName(string FirstName)
+	{
+		_FirstName = FirstName;
+	}
+	string FirstName()
+	{
+		return _FirstName;
+	}
+
+	void SetLastName(string LastName)
+	{
+		_LastName = LastName;
+	}
+	string LastName()
+	{
+		return _LastName;
+	}
+
+	string FullName()
+	{
+		return _FirstName + " " + _LastName;
+	}
+
+	void SetEmail(string Email)
+	{
+		_Email = Email;
+	}
+	string Email()
+	{
+		return _Email;
+	}
+
+	void SetPhone(string Phone)
+	{
+		_Phone = Phone;
+	}
+	string Phone()
+	{
+		return _Phone;
+	}
+
+	void SetTitle(string Title)
+	{
+		_Title = Title;
+	}
+	string Title()
+	{
+		return _Title;
+	}
+
+	void SetDepartment(string Department)
+	{
+		_Department = Department;
+	}
+	string Department()
+	{
+		return _Department;
+	}
+
+	void SetSalary(int Salary)
+	{
+		_Salary = Salary;
+	}
+	int Salary()
+	{
+		return _Salary;
+	}
+
+	void Print() {
+		cout << "\nEmployee Info:" << endl;
+		cout << "__________________________________" << endl;
+		cout << "ID         : " << _ID << endl;
+		cout << "FirstName  : " << _FirstName << endl;
+		cout << "LastName   : " << _LastName << endl;
+		cout << "FullName   : " << _FullName << endl;
+		cout << "Title      : " << _Title<< endl;
+		cout << "Email      : " << _Email << endl;
+		cout << "Phone      : " << _Phone << endl;
+		cout << "Salary     : " << _Salary<< endl;
+		cout << "Department : " << _Department<< endl;
+		cout << "__________________________________" << endl;
+	}
+
+
+	void SendEmail(string Subject, string Body)
+	{
+		cout<<"\nThe following message sent Successfully to email: "<<_Email;
+		cout << "\nSubject: " << Subject << endl;
+		cout << "Body: " << Body << endl;
+	}
+
+	void SendSMS(string Message)
+	{
+		cout << "\nThe following SMS sent Successfully to Phone: " << _Phone<<endl;
+		cout << Message << endl;
+	}
+	
+};
+
+int main() {
+	clsEmployee Person1(10, "ahmed", "Ali", "Ahmed Saeed Ali", "ASR", "Ahmed@gmail.com", "0538630667", 2500, "Imam");
+
+	Person1.Print();
+
+	Person1.SendEmail("Hi", "\n\n\tbe a smart if you wanna be in my Place.\n\n\n\t\tASR");
+	Person1.SendSMS("How are you are you ok bro?");
+
+
+
+
+	system("pause>0");          
+	return 0;
+}
+
+
